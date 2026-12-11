@@ -82,10 +82,10 @@ No environment variables are required for GitHub itself. CI should use the repos
 **Important account-holder requirement:** MTN's developer terms require the person accepting the terms to be legally able to enter a binding contract. An adult legal representative or registered business owner must handle any contractual application, KYC submission, merchant account and live-payment approval. Do not misstate age or business authority. The founder can continue the software and sandbox design with appropriate adult oversight.
 
 **What MTN's published guidance confirms**
-- MTN Uganda describes Open API access and sandbox experimentation; Collections supports receiving payments for goods and services. The developer portal itself is free, but transaction fees apply to commercialized services. <Cite refs={["turn673597view0","turn673597view1"]}/>
-- MTN's published onboarding guidance says the go-live application requires KYC documents proving business ownership and existence; requirements vary by country, and MTN may request clarifications and contracts. <Cite refs={["turn673597view2","turn673597view1"]}/>
-- MTN Uganda's payment-system rules say payment processors, integrators and aggregators must submit KYC documents for contracting. <Cite refs={["turn673597view1"]}/>
-- MTN Uganda advertises an approximate 10-day go-live integration period after development and testing, but this is not a guaranteed approval SLA. <Cite refs={["turn673597view0"]}/>
+- MTN Uganda describes Open API access and sandbox experimentation; Collections supports receiving payments for goods and services. The developer portal itself is free, but transaction fees apply to commercialized services. [MTN Uganda Open API](https://www.mtn.co.ug/helppersonal/mtn-open-api/) and [MTN Uganda payment-system rules](https://www.mtn.co.ug/mtn-mobile-money-payment-system-rules/)
+- MTN's published onboarding guidance says the go-live application requires KYC documents proving business ownership and existence; requirements vary by country, and MTN may request clarifications and contracts. [MTN MoMo developer onboarding guidance](https://momodevelopercommunity.mtn.com/getting-started-in-the-community-2/open-a-business-account-with-momo-232)
+- MTN Uganda's payment-system rules say payment processors, integrators and aggregators must submit KYC documents for contracting. [MTN Uganda payment-system rules](https://www.mtn.co.ug/mtn-mobile-money-payment-system-rules/)
+- MTN Uganda advertises an approximate 10-day go-live integration period after development and testing, but this is not a guaranteed approval SLA. [MTN Uganda Open API](https://www.mtn.co.ug/helppersonal/mtn-open-api/)
 
 **Questions the adult account holder must confirm directly with MTN**
 1. Whether IntelGram's intended business structure is eligible for direct Collections integration, or whether each shop must use its own merchant arrangement.
