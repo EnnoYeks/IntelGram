@@ -6,7 +6,9 @@ A buyer sees fixed prices, places an order, receives a mobile-money request for 
 
 ## Current status
 
-Milestone 1 foundation is committed. The schema and tenant RLS tests are in the repository. M1 is not complete until the migration and pgTAP suite have been run against a dedicated IntelGram Supabase project.
+Milestone 0 account audit is underway. The dedicated IntelGram Supabase project exists and is active, but no application migrations have been applied yet. The existing M1 foundation is committed but is not verified. M1 is not complete until the migration and pgTAP suite have been run successfully.
+
+See [Milestone 0 account readiness](docs/m0-account-readiness.md) for exact setup steps and blockers.
 
 ## Stack
 
@@ -23,10 +25,10 @@ Milestone 1 foundation is committed. The schema and tenant RLS tests are in the 
 2. Clone this private repository.
 3. Run `pnpm install`.
 4. Copy `.env.example` to `.env.local`.
-5. Set the Supabase URL and publishable key for a dedicated IntelGram project.
+5. Set the Supabase URL and publishable key for the dedicated IntelGram project.
 6. Run `pnpm dev`.
 7. Create the owner in Supabase Auth, then set the server-only service role key and `DEMO_OWNER_EMAIL`.
-8. Apply migrations, then run `pnpm seed:demo`.
+8. Apply reviewed migrations, then run `pnpm seed:demo`.
 
 ## Database checks
 
@@ -42,4 +44,4 @@ Milestone 1 foundation is committed. The schema and tenant RLS tests are in the 
 - IntelGram must register with Uganda's Personal Data Protection Office before going live.
 - Receipt wording must say: “This is the business's sales record issued through IntelGram.” It is not a URA fiscal receipt.
 
-See [architecture](docs/architecture.md), [decisions](docs/decisions.md), and [privacy](docs/privacy.md).
+See [architecture](docs/architecture.md), [decisions](docs/decisions.md), [privacy](docs/privacy.md), and [runbook](docs/runbook.md).
