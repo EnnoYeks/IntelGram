@@ -24,7 +24,7 @@ No environment variables are required for GitHub itself. CI should use the repos
 2. Open Project Settings → API Keys.
 3. Copy the Project URL and the publishable key into the local `.env.local`.
 4. Keep the service-role key server-side only. Put it only in local `.env.local` for trusted server scripts and later in Vercel's encrypted environment variables.
-5. Create the founder's owner account under Authentication → Users.
+5. Have the authorized adult/business owner create the appropriate owner account in Supabase Auth.
 6. Do not apply the current M1 migration until it has been reconciled with Playbook v2 and reviewed.
 
 **Current database verification**
@@ -43,7 +43,7 @@ No environment variables are required for GitHub itself. CI should use the repos
 
 ## 3. Cloudflare R2
 
-**Founder setup**
+**Setup checklist for the account owner**
 1. Open Cloudflare Dashboard → R2 Object Storage.
 2. Create a dedicated bucket named `intelgram-product-media` (or confirm the chosen name before creation).
 3. Create an R2 API token scoped only to this bucket, with the minimum object read/write permissions required.
@@ -63,7 +63,7 @@ No environment variables are required for GitHub itself. CI should use the repos
 
 ## 4. Vercel
 
-**Founder setup**
+**Setup checklist for the account owner**
 1. Open Vercel → Add New → Project.
 2. Import `EnnoYeks/IntelGram` from GitHub.
 3. Set the project root to the repository root.
@@ -79,14 +79,27 @@ No environment variables are required for GitHub itself. CI should use the repos
 
 ## 5. MTN MoMo Collections
 
-**Founder setup**
-1. Register/sign in to the MTN MoMo developer portal.
-2. Create an application for Uganda and subscribe to Collections / RequestToPay in the sandbox.
-3. Record the sandbox subscription key, API user and API key in a password manager.
-4. Confirm the exact sandbox target-environment value and callback requirements from the current MTN documentation.
-5. Run a tiny sandbox-only token + RequestToPay + status lookup test before M4.
-6. Separately contact MTN Uganda Business / merchant support to confirm the current live Collections onboarding, business registration/KYC documents, merchant account requirements, fees, settlement and approval timeline.
-7. Do not accept live customer payments until MTN has approved production access and IntelGram's security checks are verified.
+**Important account-holder requirement:** MTN's developer terms require the person accepting the terms to be legally able to enter a binding contract. An adult legal representative or registered business owner must handle any contractual application, KYC submission, merchant account and live-payment approval. Do not misstate age or business authority. The founder can continue the software and sandbox design with appropriate adult oversight.
+
+**What MTN's published guidance confirms**
+- MTN Uganda describes Open API access and sandbox experimentation; Collections supports receiving payments for goods and services. The developer portal itself is free, but transaction fees apply to commercialized services. <Cite refs={["turn673597view0","turn673597view1"]}/>
+- MTN's published onboarding guidance says the go-live application requires KYC documents proving business ownership and existence; requirements vary by country, and MTN may request clarifications and contracts. <Cite refs={["turn673597view2","turn673597view1"]}/>
+- MTN Uganda's payment-system rules say payment processors, integrators and aggregators must submit KYC documents for contracting. <Cite refs={["turn673597view1"]}/>
+- MTN Uganda advertises an approximate 10-day go-live integration period after development and testing, but this is not a guaranteed approval SLA. <Cite refs={["turn673597view0"]}/>
+
+**Questions the adult account holder must confirm directly with MTN**
+1. Whether IntelGram's intended business structure is eligible for direct Collections integration, or whether each shop must use its own merchant arrangement.
+2. Exact business registration, owner/director identification, settlement-bank and signed-contract requirements.
+3. Current transaction fees, settlement timing, transaction limits, refunds and dispute handling.
+4. Whether the intended RequestToPay product and merchant model are approved for the pilot shop.
+5. The actual go-live approval timeline and production credential process.
+
+**Technical preparation**
+1. The adult account holder may arrange sandbox access under the applicable MTN terms.
+2. Subscribe to Collections in the sandbox and use the documented sandbox provisioning flow.
+3. Test token creation, RequestToPay, callback delivery and status lookup with test data only.
+4. Keep all credentials in a password manager and server-side environment variables.
+5. Do not test with real customer money. Live payments require the relevant adult/business approvals and completed security verification.
 
 **Environment variables**
 - `MTN_ENV`
@@ -98,11 +111,11 @@ No environment variables are required for GitHub itself. CI should use the repos
 - `MTN_CALLBACK_URL`
 - `MTN_CALLBACK_SECRET`
 
-**Status:** Sandbox credentials and live-access requirements are not yet verified.
+**Status:** Sandbox credentials and live-access approval are not verified. Published fee amounts and exact Uganda-specific KYC documents must be confirmed with MTN; do not assume a universal fee or approval period.
 
 ## 6. Domain
 
-1. Choose and register the IntelGram domain.
+1. Choose and register the IntelGram domain with the authorized account holder.
 2. Add it to the Vercel project.
 3. Configure the DNS records Vercel provides.
 4. Verify HTTPS and the production domain before launch.
@@ -112,8 +125,9 @@ No environment variables are required for GitHub itself. CI should use the repos
 ## 7. Founder decisions
 
 - **Pricing model:** BLOCKED. Compare monthly subscription, per-confirmed-order fee, and a hybrid. Include MTN fees and support/hosting costs. Record the chosen model in `docs/decisions.md`.
+- **Fee treatment:** BLOCKED. Confirm whether the shop or buyer bears MTN transaction fees and how any fee is disclosed.
 - **Pilot shop:** BLOCKED. Identify one friendly shop owner willing to test with sandbox payments and provide feedback.
-- **MTN live access:** BLOCKED. Ask MTN Uganda for current requirements and timeline.
+- **MTN live access:** BLOCKED. Adult business owner must obtain current Uganda-specific KYC, merchant, fee and approval details directly from MTN.
 
 ## 8. Current M0 exit criteria
 
@@ -121,8 +135,8 @@ No environment variables are required for GitHub itself. CI should use the repos
 - [x] Dedicated Supabase project exists and is active.
 - [ ] Cloudflare R2 bucket created and verified.
 - [ ] Vercel project linked to GitHub.
-- [ ] MTN sandbox credentials tested with a tiny script.
-- [ ] MTN Uganda live-access requirements and status documented.
+- [ ] MTN sandbox access arranged under applicable terms and tested with a tiny script.
+- [ ] MTN Uganda live-access requirements and status documented by the adult/business account holder.
 - [ ] Pricing model decided.
 - [ ] Pilot shop identified.
 - [ ] Existing schema and CI issues recorded for M1.
