@@ -22,7 +22,7 @@ create table public.staff (
 create table public.people (
  id uuid primary key default gen_random_uuid(),
  business_id uuid not null references public.businesses(id) on delete cascade,
- phone text not null check (phone ~ '^\\+[1-9][0-9]{7,14}$'),
+ phone text not null check (phone ~ '^\+[1-9][0-9]{7,14}$'),
  name text,
  created_at timestamptz not null default now(),
  unique (business_id,phone),
