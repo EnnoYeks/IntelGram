@@ -1,0 +1,3 @@
+import {describe,expect,it} from "vitest";
+function formatUgx(amount:number){if(!Number.isSafeInteger(amount)||amount<0)throw new RangeError("Invalid UGX amount");return new Intl.NumberFormat("en-UG",{maximumFractionDigits:0}).format(amount);}
+describe("UGX formatting",()=>{it("formats thousands with separators",()=>expect(formatUgx(125000)).toBe("125,000"));it("rejects negative or fractional values",()=>{expect(()=>formatUgx(-1)).toThrow(RangeError);expect(()=>formatUgx(10.5)).toThrow(RangeError);});});
