@@ -1,5 +1,5 @@
 begin;
-select plan(14);
+select plan(20);
 insert into auth.users(id,aud,role,email,encrypted_password,email_confirmed_at,raw_app_meta_data,raw_user_meta_data,created_at,updated_at) values
 ('10000000-0000-4000-8000-000000000001','authenticated','authenticated','test-a@example.invalid','',now(),'{}','{}',now(),now()),
 ('20000000-0000-4000-8000-000000000002','authenticated','authenticated','test-b@example.invalid','',now(),'{}','{}',now(),now()) on conflict(id) do nothing;
@@ -40,5 +40,11 @@ select is((select count(*)::int from public.catalog where business_id='bbbbbbbb-
 select is((select count(*)::int from public.obligations where business_id='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'),0,'business A cannot read business B obligations');
 select is((select count(*)::int from public.payments where business_id='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'),0,'business A cannot read business B payments');
 select is((select count(*)::int from public.events where business_id='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'),0,'business A cannot read business B events');
+select ok(not has_table_privilege('authenticated','public.payments','UPDATE'),'staff cannot update payment status');
+select ok(not has_table_privilege('authenticated','public.payments','INSERT'),'staff cannot insert payment rows');
+select ok(not has_table_privilege('authenticated','public.obligations','INSERT'),'staff cannot create obligations directly');
+select ok(not has_column_privilege('authenticated','public.obligations','amount_ugx','UPDATE'),'staff cannot alter an obligation amount');
+select ok(has_column_privilege('authenticated','public.obligations','status','UPDATE'),'staff can use the limited fulfilment status update');
+select ok(not has_table_privilege('anon','public.catalog','SELECT'),'public buyers have no direct catalog table access');
 select * from finish();
 rollback;
