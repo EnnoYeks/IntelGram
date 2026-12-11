@@ -100,7 +100,10 @@ alter table public.events enable row level security;
 revoke all on public.businesses,public.staff,public.people,public.catalog,public.obligations,public.payments,public.events from anon,authenticated;
 grant select,update on public.businesses to authenticated;
 grant select on public.staff to authenticated;
-grant select,insert,update,delete on public.people,public.catalog,public.obligations to authenticated;
+grant select,insert,update,delete on public.people,public.catalog to authenticated;
+revoke all on public.obligations from authenticated;
+grant select on public.obligations to authenticated;
+grant update(status) on public.obligations to authenticated;
 grant select on public.payments,public.events to authenticated;
 
 create policy staff_read_self on public.staff for select to authenticated using (user_id = (select auth.uid()));
@@ -123,9 +126,9 @@ create policy catalog_update_member on public.catalog for update to authenticate
 create policy catalog_delete_member on public.catalog for delete to authenticated using (exists(select 1 from public.staff s where s.user_id=(select auth.uid()) and s.business_id=catalog.business_id));
 
 create policy obligations_select_member on public.obligations for select to authenticated using (exists(select 1 from public.staff s where s.user_id=(select auth.uid()) and s.business_id=obligations.business_id));
-create policy obligations_insert_member on public.obligations for insert to authenticated with check (exists(select 1 from public.staff s where s.user_id=(select auth.uid()) and s.business_id=obligations.business_id));
-create policy obligations_update_member on public.obligations for update to authenticated using (exists(select 1 from public.staff s where s.user_id=(select auth.uid()) and s.business_id=obligations.business_id)) with check (exists(select 1 from public.staff s where s.user_id=(select auth.uid()) and s.business_id=obligations.business_id));
-create policy obligations_delete_member on public.obligations for delete to authenticated using (exists(select 1 from public.staff s where s.user_id=(select auth.uid()) and s.business_id=obligations.business_id));
+create policy obligations_fulfilment_update on public.obligations for update to authenticated
+ using (status = 'paid' and exists(select 1 from public.staff s where s.user_id=(select auth.uid()) and s.business_id=obligations.business_id))
+ with check (status in ('paid','fulfilled') and exists(select 1 from public.staff s where s.user_id=(select auth.uid()) and s.business_id=obligations.business_id));
 
 create policy payments_select_member on public.payments for select to authenticated using (exists(select 1 from public.staff s where s.user_id=(select auth.uid()) and s.business_id=payments.business_id));
 create policy events_select_member on public.events for select to authenticated using (exists(select 1 from public.staff s where s.user_id=(select auth.uid()) and s.business_id=events.business_id));
