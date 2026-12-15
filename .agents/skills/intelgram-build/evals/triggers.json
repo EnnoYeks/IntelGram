@@ -1,0 +1,10 @@
+{
+  "skill": "intelgram-build",
+  "test_cases": [
+    {"input": "Add photo upload to the IntelGram publish page", "should_trigger": true},
+    {"input": "Fix the IntelGram listings RLS so buyers can reserve a post", "should_trigger": true},
+    {"input": "Build the Eastern town feed and live pin", "should_trigger": true},
+    {"input": "Write a Canva card for the market", "should_trigger": false},
+    {"input": "Explain the Jiji business model", "should_trigger": false}
+  ]
+}

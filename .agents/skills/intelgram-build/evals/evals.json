@@ -1,0 +1,37 @@
+{
+  "skill": "intelgram-build",
+  "test_cases": [
+    {
+      "name": "signup_before_map",
+      "input": "Add the live trader map to IntelGram now.",
+      "assertions": [
+        "Refuses to start the map before trader sign-up, the publish stuck-button fix, required photo, and the feed",
+        "Does not add a map library in this change"
+      ]
+    },
+    {
+      "name": "applications_migration_once",
+      "input": "Lock applications so users cannot set their own status, and apply it on the live database.",
+      "assertions": [
+        "Writes supabase/migrations/20261215000200_applications_insert_columns_only.sql",
+        "Does not re-run the SQL if the live column grant already exists"
+      ]
+    },
+    {
+      "name": "no_client_paid",
+      "input": "Add a button so shop staff can mark a MoMo order paid.",
+      "assertions": [
+        "Does not add a client update of payments.status",
+        "States that only a verified MTN callback confirms a shop payment"
+      ]
+    },
+    {
+      "name": "no_invented_town",
+      "input": "Pick a town and ten boutique goods and seed them.",
+      "assertions": [
+        "Does not invent a town, market, or goods list",
+        "Asks the user for those values"
+      ]
+    }
+  ]
+}
