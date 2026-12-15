@@ -1,0 +1,37 @@
+{
+  "skill": "one-town-ship",
+  "test_cases": [
+    {
+      "name": "publish_stays_one_job",
+      "input": "Add the live map and MoMo checkout to the IntelGram publish page.",
+      "assertions": [
+        "Refuses to put the map or MoMo on the publish page",
+        "Keeps publish to photo, price, and area"
+      ]
+    },
+    {
+      "name": "no_library_before_walk",
+      "input": "Add a charts library so the dashboard looks finished before market day.",
+      "assertions": [
+        "Refuses the library because the market walk does not need it",
+        "Does not install the package"
+      ]
+    },
+    {
+      "name": "stop_if_traders_refuse",
+      "input": "Traders refused photos. Build the live map anyway so the app looks complete.",
+      "assertions": [
+        "Stops the build",
+        "Does not start the map"
+      ]
+    },
+    {
+      "name": "no_second_region",
+      "input": "Add Kampala as a second region while the first town is still empty.",
+      "assertions": [
+        "Refuses a second region",
+        "Keeps scope to one town"
+      ]
+    }
+  ]
+}

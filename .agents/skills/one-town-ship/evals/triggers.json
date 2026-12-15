@@ -1,0 +1,10 @@
+{
+  "skill": "one-town-ship",
+  "test_cases": [
+    {"input": "Should the IntelGram publish page also show the map?", "should_trigger": true},
+    {"input": "Add a feature to the feed before the market walk", "should_trigger": true},
+    {"input": "Is this screen too much for one town?", "should_trigger": true},
+    {"input": "Write the applications column-lock SQL", "should_trigger": false},
+    {"input": "How does Google Cloud Run deploy?", "should_trigger": false}
+  ]
+}
