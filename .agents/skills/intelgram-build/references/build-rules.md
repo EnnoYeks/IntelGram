@@ -19,7 +19,20 @@ Two Paid states, never one button:
 
 Public listing shows photo, price, and area. Meeting point stays in the thread.
 
-## Current code (main `59bc86b`)
+## Product habits
+
+Taken from how Google makes products. They do not replace the build order in `SKILL.md`.
+
+| Habit | What it means here | What it does not mean |
+|---|---|---|
+| One thing, done well | The product is "who is selling in this town right now." Each screen does one job. | Do not add search, categories, or a second region to look finished. |
+| Simplest thing first | Ship the smallest control. Add the next only after a real use shows the small one fails. | Do not copy Material Design, Cloud Run, or Firebase. |
+| Speed | A post must publish on a cheap phone with weak data. Compress the photo. No extra libraries before the walk. | Do not chase millisecond tuning or a new framework. |
+| Land, then launch | The founder uses publish and the feed in the market before any stranger does. | Do not wait for the map, thread, or MoMo before that walk. |
+| Evidence, not opinions | Weekly counts are lives, messages from a pin, and confirmed MoMo orders. | Do not treat a merged pull request as success. |
+| Stop a failed bet | If traders refuse the photo, stop the build. Do not add features to hide the no. | Do not "think 10x" or design for every region. |
+
+## Current code (app unchanged since `59bc86b`)
 
 | Path | State |
 |---|---|

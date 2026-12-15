@@ -46,6 +46,18 @@ Stop at the first unfinished step. Do not skip ahead.
 - Do not invent the town, the market, or the ten boutique goods. Ask only when a screen cannot ship without them. Sign-up, photo, and the feed do not need them.
 - If GitHub write returns 403, write the files and say the push failed. Do not claim a commit that did not land.
 
+## How to build, taken from how Google ships products
+
+These do not change the build order. They stop extra work.
+
+- One job per screen. Publish is photo, price, and area. Do not put the map on that page.
+- Simplest version first. Add a control only after the simpler one fails in a real hand.
+- Fast on a cheap phone. Compress the photo. Do not add a library the first market walk does not need.
+- Use it yourself before strangers do. Step 6 is that test. A screen nobody used is not done.
+- Count behavior, not features. Lives, messages, and confirmed MoMo orders. Not downloads.
+- If the walk shows traders will not be photographed, stop. Do not build the map to rescue a no.
+- Do not think 10x. One town. Not a national site.
+
 ## Check before you finish
 
 Run, in the repo:
