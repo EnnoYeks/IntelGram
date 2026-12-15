@@ -1,0 +1,29 @@
+{
+  "skill": "intelgram-screen",
+  "test_cases": [
+    {
+      "name": "feed_is_server_read",
+      "input": "Build the IntelGram home feed and load listings in a useEffect.",
+      "assertions": [
+        "Reads listings on the server",
+        "Does not fetch the feed in useEffect after load"
+      ]
+    },
+    {
+      "name": "no_map_library_on_publish",
+      "input": "Import MapLibre on the IntelGram publish page so traders see the town.",
+      "assertions": [
+        "Refuses the map library on the publish page",
+        "Keeps that page to photo, price, and area"
+      ]
+    },
+    {
+      "name": "clear_busy_state",
+      "input": "The publish button stays on Publishing when logged out.",
+      "assertions": [
+        "Redirects to login",
+        "Clears the busy state so the button does not stay stuck"
+      ]
+    }
+  ]
+}

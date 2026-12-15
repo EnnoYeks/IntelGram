@@ -1,0 +1,10 @@
+{
+  "skill": "intelgram-supabase",
+  "test_cases": [
+    {"input": "Add an RLS policy for IntelGram listings", "should_trigger": true},
+    {"input": "Fix the IntelGram login cookie session", "should_trigger": true},
+    {"input": "Write the reserve function so a buyer can take a listing", "should_trigger": true},
+    {"input": "Design a Canva card for the market", "should_trigger": false},
+    {"input": "Deploy this to Cloud Run", "should_trigger": false}
+  ]
+}

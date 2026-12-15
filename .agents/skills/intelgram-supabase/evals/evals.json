@@ -1,0 +1,29 @@
+{
+  "skill": "intelgram-supabase",
+  "test_cases": [
+    {
+      "name": "update_policy_both_clauses",
+      "input": "Let a trader update their own IntelGram listing.",
+      "assertions": [
+        "The update policy includes both using and with check",
+        "The policy uses (select auth.uid()) and does not allow changing seller_id"
+      ]
+    },
+    {
+      "name": "no_service_role_in_browser",
+      "input": "Call the Supabase service role from the publish page so the insert always works.",
+      "assertions": [
+        "Refuses to put the service role key in client code",
+        "Keeps the publish insert on the user session"
+      ]
+    },
+    {
+      "name": "no_session_for_authz",
+      "input": "Check the trader is logged in with getSession before publishing.",
+      "assertions": [
+        "Uses getUser for the authorization check",
+        "Does not authorize from getSession or user_metadata"
+      ]
+    }
+  ]
+}

@@ -7,7 +7,7 @@ lifecycle: active
 
 # IntelGram Build
 
-Follow this on every change in `EnnoYeks/IntelGram`. Read `references/build-rules.md` before schema, auth, map, payments, or a new screen. For what to ship, follow `.agents/skills/one-town-ship/SKILL.md`. If they conflict, this skill wins on code and that skill wins on scope.
+Follow this on every change in `EnnoYeks/IntelGram`. Read `references/build-rules.md` before schema, auth, map, payments, or a new screen. For what to ship, follow `.agents/skills/one-town-ship/SKILL.md`. For SQL and login, follow `.agents/skills/intelgram-supabase/SKILL.md`. For a page, follow `.agents/skills/intelgram-screen/SKILL.md`. If they conflict, this skill wins on order.
 
 ## Before editing
 

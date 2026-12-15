@@ -1,0 +1,10 @@
+{
+  "skill": "intelgram-screen",
+  "test_cases": [
+    {"input": "Build the IntelGram publish form for a cheap phone", "should_trigger": true},
+    {"input": "Make the IntelGram feed load faster", "should_trigger": true},
+    {"input": "The publish button gets stuck", "should_trigger": true},
+    {"input": "Add a Postgres policy for payments", "should_trigger": false},
+    {"input": "What is Jiji's business model?", "should_trigger": false}
+  ]
+}
