@@ -3,7 +3,8 @@ import Link from "next/link";
 export default function HomePage() {
   return (
     <main className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-6 py-16">
-      <p className="text-sm font-semibold tracking-[0.2em] text-brand-soft">INTELGRAM</p>
+      <img alt="IntelGram" className="size-28" height={112} src="/icon.png" width={112} />
+      <p className="mt-6 text-sm font-semibold tracking-[0.2em] text-brand-soft">INTELGRAM</p>
       <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">Who is selling right now.</h1>
       <p className="mt-4 max-w-xl leading-7 text-muted">
         Post a photo and a price. Go live on the map. Buyers message you in the app.
