@@ -26,3 +26,10 @@
 - Shop payment is still confirmed only by a verified provider callback.
 - Airtel, couriers, bargaining, a WhatsApp agent, and platform fees stay out until the first town is in weekly use.
 - Sales, marketing, and finance operating tools (sheet, Canva, SMS) stay outside this repository.
+
+## 2026-12-21: Green brand
+
+- The brand color is bright green `#22C55E` on a near-black green `#06140C`. Do not use cyan or blue as the accent.
+- Wordmarks and small labels use `#86EFAC`. Buttons use `#22C55E` with near-black text `#052E16` so the label stays readable.
+- Surfaces are `#0C1F14` and borders are `#14532D`. Body copy stays off-white `#F4FBF6`; secondary text is `#B7D4C2`.
+- Tokens live in `app/globals.css` as `--brand`, `--brand-soft`, `--ink`, `--surface`, `--line`, and `--muted`.

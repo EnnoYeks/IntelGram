@@ -50,16 +50,16 @@ export default function PublishPage() {
 
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6 py-12">
-      <p className="text-sm font-semibold tracking-[0.2em] text-blue-300">INTELGRAM</p>
+      <p className="text-sm font-semibold tracking-[0.2em] text-brand-soft">INTELGRAM</p>
       <h1 className="mt-4 text-3xl font-semibold">Publish a good</h1>
-      <p className="mt-2 text-sm leading-6 text-slate-300">
+      <p className="mt-2 text-sm leading-6 text-muted">
         Photo comes next. A post needs a title, a UGX price, and the market or area.
       </p>
       <form className="mt-8 space-y-4" onSubmit={submit}>
         <label className="block text-sm font-medium">
           Title
           <input
-            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3"
+            className="mt-2 w-full rounded-xl border border-line bg-surface px-4 py-3"
             onChange={(e) => setTitle(e.target.value)}
             required
             value={title}
@@ -68,7 +68,7 @@ export default function PublishPage() {
         <label className="block text-sm font-medium">
           Price (UGX)
           <input
-            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3"
+            className="mt-2 w-full rounded-xl border border-line bg-surface px-4 py-3"
             inputMode="numeric"
             min={1}
             onChange={(e) => setPrice(e.target.value)}
@@ -80,7 +80,7 @@ export default function PublishPage() {
         <label className="block text-sm font-medium">
           Area
           <input
-            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3"
+            className="mt-2 w-full rounded-xl border border-line bg-surface px-4 py-3"
             onChange={(e) => setArea(e.target.value)}
             placeholder="Market or neighbourhood"
             required
@@ -89,7 +89,7 @@ export default function PublishPage() {
         </label>
         {error ? <p className="text-sm text-rose-300" role="alert">{error}</p> : null}
         <button
-          className="w-full rounded-xl bg-blue-500 px-4 py-3 font-semibold text-white disabled:opacity-60"
+          className="w-full rounded-xl bg-brand px-4 py-3 font-semibold text-ink disabled:opacity-60"
           disabled={busy}
           type="submit"
         >

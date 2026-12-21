@@ -1,3 +1,53 @@
 @import "tailwindcss";
-:root{color-scheme:dark;--background:#080d18;--foreground:#f4f7fb}
-*{box-sizing:border-box}html,body{min-height:100%}body{margin:0;background:var(--background);color:var(--foreground);font-family:Arial,Helvetica,sans-serif}button,input{font:inherit}
+
+:root {
+  color-scheme: dark;
+  --background: #06140c;
+  --foreground: #f4fbf6;
+  --brand: #22c55e;
+  --brand-deep: #166534;
+  --brand-soft: #86efac;
+  --ink: #052e16;
+  --surface: #0c1f14;
+  --line: #14532d;
+  --muted: #b7d4c2;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-soft: var(--brand-soft);
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a,
+[role="button"] {
+  cursor: pointer;
+}
