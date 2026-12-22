@@ -1,6 +1,6 @@
 # Agent instructions
 
-Before any code, SQL, or config change in this repo, read and follow `.agents/skills/intelgram-build/SKILL.md`.
+Before any code, SQL, or config change in this repo, read and follow `.agents/skills/intelgram-build/SKILL.md`. For phone-first task execution and milestone review, also follow `docs/PHONE_FIRST_DEVELOPMENT_WORKFLOW.md`.
 
 | Question | Skill |
 |---|---|
