@@ -98,186 +98,179 @@ Acceptance:
 - Payment state cannot be changed by browser or ordinary staff actions.
 - Typecheck, lint, unit tests and database tests pass.
 
-## M2 — Identity, onboarding and business profiles
+## M2 — Trader sign-up and publish reliability
 
-**Goal:** give each seller and business a reliable identity.
+**Goal:** let a trader join and publish a valid listing without needing an unbuilt integration.
 
 Tasks:
-- Build registration and sign-in flows.
-- Build trader onboarding and registered-business application.
-- Define approval and verification workflow.
-- Build business profile editing.
-- Add business category, contact methods and public description.
-- Add location selection and visibility controls.
-- Add staff invitations, membership and roles for registered businesses.
-- Add moderation/reporting and account suspension foundations.
+- Add email/password trader sign-up through the existing Supabase SSR clients.
+- Do not make Africa's Talking a login dependency.
+- Fix logged-out publish submission so it redirects to login and clears the busy state.
+- Validate title, whole-number UGX price and public area.
+- Keep publish as one focused job; do not add the map, chat or checkout to this screen.
 
 Acceptance:
-- Users can sign in and access only authorised business workspaces.
-- Public profiles expose only approved fields.
-- A business can request changes to its public pin/location.
-- Staff access is scoped to the correct business.
+- A new trader can create an account and sign in.
+- A logged-out publish attempt does not leave the UI stuck.
+- Invalid prices and missing required fields are rejected.
 
-## M3 — Catalogue, photographs and media
+## M3 — Required product photo and R2 upload
 
-**Goal:** make product listings useful and trustworthy.
+**Goal:** make the listing genuinely useful and meet the first-market product requirement.
 
 Tasks:
-- Build product create/edit/archive flows.
-- Support product name, description, category, fixed UGX price and availability.
-- Build real photo upload, preview, reorder and removal.
-- Configure Cloudflare R2 with safe upload permissions and content validation.
-- Generate appropriate image sizes/thumbnails.
-- Associate each media item with its business and product.
-- Add image moderation/reporting and clear ownership rules.
-- Record when availability was last confirmed.
+- Require a product photo before publishing.
+- Compress images in the browser to JPEG or WebP.
+- Upload through a secure Cloudflare R2 flow.
+- Validate file type, size and ownership.
+- Reject listing creation when photo_key is empty.
+- Do not make photo upload dependent on a map library.
 
 Acceptance:
-- Real images can be uploaded and displayed.
-- Users cannot overwrite another business's media.
-- Invalid file types and oversized uploads are rejected.
-- Product price and availability display consistently.
+- A real photo is stored and rendered.
+- A listing cannot publish without a photo.
+- A user cannot attach or overwrite another seller's media.
 
-## M4 — Discovery network and map
+## M4 — Home feed and boutique block
 
-**Goal:** let customers find nearby traders and products.
+**Goal:** show what is being sold in the first town.
 
 Tasks:
-- Select and document a map provider and tile/licensing approach.
-- Implement map view and accessible list view.
-- Render business pins with sensible clustering at dense zoom levels.
-- Support trader-selected public locations and location precision.
-- Build nearby search using customer permission or a manually selected area.
-- Build product/business search.
-- Add category, price and availability filters.
-- Show product-photo previews and business details from pins.
-- Add directions using an appropriate maps handoff.
-- Handle denied location permission, empty results, poor connectivity and map-provider errors.
-- Add abuse controls and moderation for false locations/listings.
+- Build the feed as a server read.
+- Show the IntelGram boutique block first.
+- Show available community listings with photo, UGX price and area.
+- Keep queries bounded and avoid loading full message or presence history.
+- Include useful loading, empty and error states.
 
 Acceptance:
-- A customer can discover businesses without granting continuous location access.
-- Search results are usable without the map.
-- Pins open the correct business and product information.
-- Location privacy settings are enforced.
-- Map performance remains usable on common mobile devices.
+- Feed is usable on a 360px-wide phone.
+- Listings show the required photo, price and area.
+- Feed data is read server-side and does not expose private records.
 
-## M5 — Messaging, enquiries and sales workflow
+## M5 — First-town market walk (founder validation gate)
 
-**Goal:** connect discovery to meaningful customer conversations and sales.
+**Goal:** validate the core behaviour before building map, messaging or payment complexity.
 
 Tasks:
-- Build buyer-to-trader conversation threads.
-- Enforce participant-only access.
-- Add enquiry status and unread indicators.
-- Support safe coordination without publishing private phone numbers or live location by default.
-- Build lead pipeline stages: new lead, reply sent, call booked, proposal sent, paid.
-- Add follow-up reminders and activity history.
-- Connect business enquiries to the sales module.
+- Founder uses publish and feed in the selected town.
+- Attempt to onboard and publish with real traders.
+- Observe whether traders are willing and able to take product photos.
+- Record successful live listings and real usage problems.
+- Do not substitute mock data or a merged PR for market evidence.
 
 Acceptance:
-- Only conversation participants can read or send messages.
-- A trader can respond to an enquiry and track its status.
-- Customer contact details are not exposed publicly by default.
+- Founder records the market walk outcome.
+- If traders refuse photos, pause and reassess the product bet rather than adding features to disguise the problem.
+- Continue only when there is evidence the photo-and-price listing behaviour can work.
 
-## M6 — Orders, checkout and payment
+## M6 — Live selling pins and map
 
-**Goal:** support reliable transactions for eligible registered businesses.
+**Goal:** let traders opt into appearing at a public selling spot while they are actively selling.
 
 Tasks:
-- Build single-business cart and checkout.
-- Show exact total before payment.
-- Normalise phone numbers to E.164.
-- Create obligations/orders and payment requests server-side.
+- Evaluate and select a map/tile provider only when this milestone is reached.
+- Add one open presence session per seller.
+- Cap each session at 12 hours.
+- Require a stall or landmark, never a home address.
+- Closing a session sets closed_at.
+- Map reads only open, unexpired pins.
+- Do not expose buyer pins or location history.
+- Keep list/feed discovery available when location permission is denied.
+
+Acceptance:
+- Only opt-in, open, unexpired selling spots appear.
+- A seller can close their session.
+- No home pins, buyer pins or location trails are exposed.
+- Map works on low-cost phones and weak data.
+
+## M7 — Private buyer-seller threads
+
+**Goal:** turn a listing or pin into a safe enquiry.
+
+Tasks:
+- Build one buyer-plus-listing thread.
+- Enforce participant-only reads and writes.
+- Keep meeting points inside the private thread.
+- Implement "I'll take it" as a security-definer function that excludes the seller and only changes available to reserved.
+- Add basic unread and conversation states without exposing private messages publicly.
+
+Acceptance:
+- Non-participants cannot read or send messages.
+- Meeting-point details are private to the two participants.
+- Reservation cannot be forged by direct client updates.
+
+## M8 — SMS notification and registered-shop approval
+
+**Goal:** notify sellers and onboard approved shops.
+
+Tasks:
+- Add Africa's Talking SMS only for "a buyer messaged you" after a real send test.
+- Do not claim it provides Supabase login codes.
+- Keep business approval as an authorised server-side step.
+- Approval creates the business and owner staff membership.
+- Applicants cannot set their own application status.
+
+Acceptance:
+- A real notification send is verified before claiming SMS is live.
+- Unapproved applicants cannot create business/staff records themselves.
+- Approved businesses receive only their own workspace access.
+
+## M9 — Boutique and registered-shop ledger checkout
+
+**Goal:** enable fixed-price, verified transactions for the IntelGram boutique and approved shops.
+
+Tasks:
+- Build the fixed catalogue and permanent boutique pin.
+- Build the registered-shop catalogue and owner tools.
+- Add single-business cart and server-calculated totals.
 - Integrate MTN MoMo Collections in sandbox first.
-- Verify provider status directly on the server.
+- Verify payment status directly with MTN.
+- Keep payment and fulfilment state separate.
 - Make reconciliation idempotent and amount-exact.
-- Use a single database transaction for payment, obligation, stock and event updates.
-- Add pending-payment polling, expiry and operational recovery.
+- Record the payment, obligation, stock change and event atomically.
 - Build buyer tracking and business sales records.
-- Clearly distinguish IntelGram sales records from URA fiscal receipts.
 
 Acceptance:
-- Browser redirects and customer claims cannot confirm payment.
-- Only verified provider status can mark a payment successful.
-- Duplicate callbacks do not duplicate payment or stock effects.
-- Unknown references cannot create paid orders.
-- Sandbox tests cover success, failure, pending, timeout and duplicate notification cases.
+- Browser redirects and customer claims cannot mark a payment paid.
+- Only verified provider status can confirm payment.
+- Duplicate callbacks do not duplicate ledger or stock effects.
+- Staff cannot insert, update or delete payment rows.
+- Receipt text is a business sales record, not a URA fiscal receipt.
 
-## M7 — Owner dashboard and operations
-
-**Goal:** help registered businesses run daily work.
+## M10 — Hardening and first-town launch
 
 Tasks:
-- Build dashboard overview and daily summary.
-- Manage products, stock labels and photos.
-- Manage orders and fulfilment states.
-- Show payment records as read-only verified data to staff.
-- Add staff and role management.
-- Add basic reports and exportable business sales records.
-- Add notification preferences and audit history.
-
-Acceptance:
-- Owners and staff see only permitted business data.
-- Order state transitions are enforced.
-- Sales summaries reconcile with the underlying ledger.
-
-## M8 — Connected business systems
-
-**Goal:** expand from the first retail workflow into the wider IntelGram platform.
-
-Build modules incrementally:
-- **Sales:** leads, enquiries, calls, proposals, follow-ups and conversion.
-- **Marketing:** content planning, post editor, campaign tracking, newsletters and lead attribution.
-- **Finance:** income, expenses, budgets and summaries; define accounting scope before implementation.
-- **IT:** staff accounts, access, devices, support and technical operations.
-- **Meetings:** calendar, agendas, signed documents, kickoff checklists, tasks and updates.
-- **Delivery:** service/order preparation, assignment, progress, completion and handover.
-
-Shared module requirements:
-- Common business identity and permission model.
-- Shared activity/event history.
-- Clear module boundaries and configurable permissions.
-- Useful standalone operation with cross-module links.
-- No duplicate customer, order or payment source of truth.
-
-## M9 — Industry solutions
-
-**Goal:** package the shared platform for different business types.
-
-Potential bundles:
-- Retail, boutiques and general shops.
-- Restaurants and bakeries.
-- Hotels and hospitality, including the Eastern Palace use case.
-- Pharmacies.
-- Agro-input shops.
-- Other small and medium businesses.
-
-Each bundle requires discovery with the actual business, documented workflows, accurate business facts and a defined acceptance test. Do not assume every industry needs every module.
-
-## M10 — Hardening, deployment and pilot
-
-Tasks:
-- Accessibility review and keyboard/screen-reader checks.
-- Responsive testing on small phones, tablets and desktop.
-- Performance, image optimisation and caching review.
-- Security review of auth, RLS, uploads, messaging, map/location and payments.
-- End-to-end testing of core user journeys.
+- Accessibility and keyboard review.
+- Responsive checks on small phones and tablets.
+- Performance and image optimisation.
+- Security review of auth, RLS, uploads, presence, messaging and payments.
+- End-to-end testing of the actual first-town workflows.
 - Configure Vercel and production environment securely.
-- Configure domain and DNS after domain decision.
-- Complete required privacy and data-protection preparation.
-- Complete applicable Uganda PDPO registration before live operation.
-- Pilot with approximately 3–5 businesses.
-- Measure onboarding completion, listing quality, discovery-to-enquiry conversion, sales, support load and operating costs.
-- Refine pricing based on evidence.
+- Complete applicable privacy and PDPO requirements before live operation.
+- Pilot with a small number of traders and registered businesses.
+- Measure live pins, messages from pins and confirmed MoMo orders.
+- Fix observed problems before expanding the town or product scope.
 
 Acceptance:
 - Critical security and payment tests pass.
-- Production deployment is verified.
-- Pilot businesses can complete the intended workflows.
-- Known limitations and incident/support procedures are documented.
+- Deployment is verified.
+- First-town usage evidence is recorded.
+- Known limitations and support procedures are documented.
 
-## 5. Technology direction
+## 11. Wider IntelGram company vision (later, not in this first-town repository scope)
+
+The founder's broader vision includes connected business systems for Sales, Marketing, Finance, IT, Meetings and Delivery, plus industry solutions for hotels, restaurants, bakeries, pharmacies, boutiques and other businesses.
+
+Those ideas remain part of IntelGram's company direction. However, the current repository's governing product instructions explicitly keep sales/marketing/finance operating tools outside this app until the first-town trade product is validated, and prohibit expanding to a second region or adding unrelated modules prematurely.
+
+After the first-town product has real weekly use, decide whether each business system belongs in:
+- a separately scoped IntelGram product/repository,
+- a future module sharing IntelGram Core services, or
+- an integration with an existing external tool.
+
+Do not implement these broader systems inside the current trade app just because they appear in the long-term company vision.
+
+## 12. Technology direction
 
 Current intended stack:
 - Next.js App Router, React and strict TypeScript.
@@ -302,7 +295,7 @@ Technical conventions:
 
 Map provider, geocoding, search engine, messaging delivery provider and image transformation approach remain implementation decisions to evaluate before selection.
 
-## 6. Current repository observations to verify in M0
+## 13. Current repository observations to verify in M0
 
 The last repository inspection found:
 - Next.js application routes for home, login, dashboard and publishing.
@@ -324,7 +317,7 @@ Known concerns from prior audits:
 
 These are audit leads, not a substitute for inspecting the current files again.
 
-## 7. Required quality gates
+## 14. Required quality gates
 
 Run where the repository supports them:
 ```bash
@@ -349,7 +342,7 @@ Also perform manual verification of:
 
 If a command cannot run because credentials, services or environment setup are missing, report it as BLOCKED or NOT RUN, not passed.
 
-## 8. Security and legal boundaries
+## 15. Security and legal boundaries
 
 - Do not commit credentials or paste them into chat.
 - Use local `.env.local` and encrypted hosting environment variables.
@@ -360,7 +353,7 @@ If a command cannot run because credentials, services or environment setup are m
 - Review Uganda's Data Protection and Privacy Act and applicable PDPO registration requirements before live operation.
 - MTN production contracts, KYC and live merchant approvals must be handled by an appropriately authorised adult account holder.
 
-## 9. Working method and reporting
+## 16. Working method and reporting
 
 Work in small, reviewable branches. Each feature branch should:
 1. State the user problem and scope.
@@ -379,7 +372,7 @@ Every milestone report must use these labels:
 
 Do not merge failing or unreviewed security changes. Do not modify `main` directly for feature work.
 
-## 10. Immediate first work session
+## 17. Immediate first work session
 
 The first work session after this plan is committed:
 1. Re-read repository instructions and current main documentation.
